@@ -34,6 +34,8 @@ check_equal "dedupe drops empty segments" "/a:/b" "$(pg_dedupe_path ':/a::/b:')"
 check_equal "dedupe leaves a single entry" "/only" "$(pg_dedupe_path '/only')"
 check_equal "duplicates listed once" "/usr/bin" "$(pg_duplicates '/usr/bin:/bin:/usr/bin:/usr/bin')"
 check_equal "no duplicates reported" "" "$(pg_duplicates '/a:/b')"
+check_equal "order preserved after dedupe" "/c:/a:/b" "$(pg_dedupe_path '/c:/a:/b:/a')"
+check_equal "trailing slash stays distinct" "/opt/x:/opt/x/" "$(pg_dedupe_path '/opt/x:/opt/x/:/opt/x')"
 
 tmp=$(mktemp -d)
 mkdir -p "$tmp/real"
